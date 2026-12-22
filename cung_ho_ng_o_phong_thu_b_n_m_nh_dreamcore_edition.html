@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>tell me I'm dreaming ✦ Khám Phá Bản Mệnh & Chiêm Tinh</title>
+    <!-- Tải Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tải Google Fonts hỗ trợ tiếng Việt: Cormorant Garamond, Be Vietnam Pro & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Be Vietnam Pro"', 'sans-serif'],
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        void: '#05070d',
+                        obsidian: '#080c17',
+                        cobalt: {
+                            400: '#5b8cff',
+                            500: '#1e5bff',
+                            600: '#1442cc',
+                        },
+                        ice: {
+                            200: '#cbe6ff',
+                            300: '#7cc4ff',
+                            400: '#4da8ff',
+                        },
+                        etherealPink: '#f4a7c1',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Nền đen thẳm kết hợp dải hào quang xanh cobalt mờ ảo */
+        body {
+            background-color: #05070d;
+            background-image: 
+                radial-gradient(circle at 18% 12%, rgba(30, 91, 255, 0.22) 0%, transparent 45%),
+                radial-gradient(circle at 82% 28%, rgba(91, 140, 255, 0.14) 0%, transparent 42%),
+                radial-gradient(circle at 50% 88%, rgba(244, 167, 193, 0.08) 0%, transparent 48%),
+                linear-gradient(180deg, #05070d 0%, #080c17 55%, #04060b 100%);
+            color: #e2ecff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Lớp phủ nhiễu hạt phim (Analog Film Grain / Noise Texture) */
+        .film-grain {
+            position: fixed;
+            inset: 0;
+            z-index: 40;
+            pointer-events: none;
+            opacity: 0.045;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        /* Hiệu ứng Scanline & Halftone lưới điểm nhẹ kiểu màn hình CRT */
+        .crt-scanlines {
+            background: linear-gradient(
+                rgba(18, 16, 16, 0) 50%, 
+                rgba(0, 10, 30, 0.32) 50%
+            ), linear-gradient(
+                90deg,
+                rgba(255, 0, 80, 0.03),
+                rgba(0, 255, 170, 0.02),
+                rgba(30, 91, 255, 0.05)
+            );
+            background-size: 100% 3px, 4px 100%;
+        }
+
+        .halftone-dots {
+            background-image: radial-gradient(rgba(124, 196, 255, 0.16) 1px, transparent 1px);
+            background-size: 6px 6px;
+        }
+
+        /* Bề mặt thẻ Dark Obsidian Glass bo góc kiểu Pinterest moodboard */
+        .dream-card {
+            background: rgba(10, 16, 30, 0.72);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(124, 196, 255, 0.22);
+            border-radius: 20px;
+            box-shadow: 
+                0 0 32px rgba(30, 91, 255, 0.12),
+                inset 0 1px 0 rgba(203, 230, 255, 0.08);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .dream-card:hover {
+            border-color: rgba(124, 196, 255, 0.45);
+            box-shadow: 
+                0 0 42px rgba(30, 91, 255, 0.22),
+                0 0 18px rgba(244, 167, 193, 0.08),
+                inset 0 1px 0 rgba(203, 230, 255, 0.15);
+        }
+
+        /* Hiệu ứng phát sáng trắng-xanh bạc (Ethereal Bloom) */
+        .ethereal-glow-text {
+            color: #f0f7ff;
+            text-shadow: 
+                0 0 12px rgba(124, 196, 255, 0.75),
+                0 0 28px rgba(30, 91, 255, 0.65),
+                0 0 48px rgba(91, 140, 255, 0.35);
+        }
+
+        /* Hiệu ứng lệch sắc Chromatic Aberration kiểu Y2K Glitch khi hover */
+        .chromatic-hover {
+            transition: text-shadow 0.25s ease, color 0.25s ease;
+        }
+        .chromatic-hover:hover {
+            color: #ffffff;
+            text-shadow: 
+                -1.5px 0 0 rgba(244, 167, 193, 0.85),
+                1.5px 0 0 rgba(77, 168, 255, 0.9),
+                0 0 14px rgba(124, 196, 255, 0.6);
+        }
+
+        /* Nút bấm Cobalt phát quang */
+        .btn-cobalt {
+            background: linear-gradient(135deg, rgba(30, 91, 255, 0.85) 0%, rgba(20, 66, 204, 0.95) 100%);
+            border: 1px solid rgba(124, 196, 255, 0.45);
+            color: #f0f7ff;
+            box-shadow: 0 0 24px rgba(30, 91, 255, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+        .btn-cobalt:hover {
+            background: linear-gradient(135deg, rgba(61, 118, 255, 0.95) 0%, rgba(30, 91, 255, 1) 100%);
+            border-color: #cbe6ff;
+            box-shadow: 
+                0 0 32px rgba(91, 140, 255, 0.65),
+                0 0 16px rgba(244, 167, 193, 0.35);
+            transform: translateY(-1px);
+        }
+        .btn-cobalt:active {
+            transform: translateY(1px);
+        }
+
+        /* Input & Select phong cách Dark Terminal */
+        select, input[type="number"] {
+            background-color: rgba(5, 9, 20, 0.85);
+            color: #e2ecff;
+            border: 1px solid rgba(124, 196, 255, 0.25);
+            color-scheme: dark;
+        }
+        select:focus, input[type="number"]:focus {
+            outline: none;
+            border-color: #7cc4ff;
+            box-shadow: 0 0 0 3px rgba(30, 91, 255, 0.25), 0 0 16px rgba(124, 196, 255, 0.2);
+        }
+
+        /* Hiệu ứng xuất hiện mờ ảo */
+        .dream-reveal {
+            animation: dreamReveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+            filter: blur(6px);
+            transform: translateY(16px);
+        }
+
+        @keyframes dreamReveal {
+            to {
+                opacity: 1;
+                filter: blur(0);
+                transform: translateY(0);
+            }
+        }
+
+        /* Hiệu ứng bướm / ánh sáng thở nhẹ */
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 0.75; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.04); }
+        }
+        .animate-ethereal {
+            animation: pulseGlow 4.5s ease-in-out infinite;
+        }
+
+        /* Khung lặp chữ CRT Blue giống ảnh moodboard */
+        .crt-echo-block {
+            background: linear-gradient(180deg, rgba(16, 56, 168, 0.35) 0%, rgba(10, 16, 30, 0.85) 100%);
+            border: 1px solid rgba(124, 196, 255, 0.3);
+        }
+
+        /* Canvas nền động */
+        #dreamCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-cobalt-500/40 selection:text-ice-200">
+
+    <!-- Lớp nhiễu hạt phim toàn màn hình -->
+    <div class="film-grain"></div>
+
+    <!-- Canvas nền đốm sáng bokeh xanh cobalt & sao 4 cánh Y2K -->
+    <canvas id="dreamCanvas"></canvas>
+
+    <!-- Thông báo lỗi dạng CRT Terminal (không dùng alert) -->
+    <div id="toast" class="fixed top-5 right-5 z-50 hidden max-w-sm rounded-2xl border border-etherealPink/50 bg-[#090d1c]/95 px-5 py-3.5 font-mono text-xs text-etherealPink shadow-[0_0_25px_rgba(244,167,193,0.25)] backdrop-blur-md">
+        <div class="flex items-center gap-3">
+            <span class="text-sm">✦ [ERR]</span>
+            <p id="toastMessage">Dữ liệu ngày sinh không hợp lệ.</p>
+        </div>
+    </div>
+
+    <div class="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:py-12">
+
+        <!-- HEADER PHONG CÁCH DREAMCORE / Y2K TERMINAL -->
+        <header class="mb-10 text-center">
+            <!-- Thanh trạng thái terminal nhỏ trên cùng -->
+            <div class="mb-4 inline-flex flex-wrap items-center justify-center gap-3 rounded-full border border-ice-300/25 bg-[#080e1f]/80 px-4 py-1.5 font-mono text-[11px] tracking-widest text-ice-300 shadow-[0_0_20px_rgba(30,91,255,0.2)]">
+                <span class="text-etherealPink">✦</span>
+                <span class="chromatic-hover cursor-default">if not now, then when?</span>
+                <span class="text-etherealPink">✦</span>
+            </div>
+
+            <h1 class="font-serif text-4xl font-semibold tracking-wide sm:text-5xl lg:text-6xl ethereal-glow-text">
+                Bản Đồ Tinh Tú & Ngũ Hành
+            </h1>
+
+            <p class="mx-auto mt-3 max-w-xl font-sans text-xs leading-relaxed text-ice-200/75 sm:text-sm">
+                Giải mã tần số vũ trụ phương Tây và quy luật âm dương phương Đông ẩn sau khoảnh khắc bạn bước vào thế giới này.
+            </p>
+        </header>
+
+        <!-- KHU VỰC NHẬP DỮ LIỆU -->
+        <section id="inputSection" class="mx-auto max-w-xl transition-all duration-500">
+            <div class="dream-card relative overflow-hidden p-6 sm:p-8 lg:p-9">
+                <!-- Trang trí góc kiểu viewfinder / terminal -->
+                <div class="pointer-events-none absolute top-3 left-4 font-mono text-[10px] text-ice-300/40">SYS.INPUT // SOLAR_DATE</div>
+                <div class="pointer-events-none absolute top-3 right-4 font-mono text-[10px] text-etherealPink/60">☾ ✦ ⋆</div>
+
+                <div class="mt-3 mb-6 text-center">
+                    <h2 class="font-serif text-2xl font-semibold text-white sm:text-3xl">Khởi Tạo Tọa Độ Sinh</h2>
+                    <p class="mt-1 font-mono text-[11px] text-ice-300/70">Nhập ngày tháng năm sinh dương lịch của bạn</p>
+                </div>
+
+                <form id="destinyForm" class="space-y-6">
+                    <!-- Chọn Ngày / Tháng / Năm -->
+                    <div class="grid grid-cols-3 gap-3 sm:gap-4">
+                        <div>
+                            <label for="birthDay" class="mb-2 block font-mono text-[11px] tracking-wider text-ice-300 uppercase">Ngày [DD]</label>
+                            <select id="birthDay" required class="w-full rounded-2xl px-3 py-3 text-center font-mono text-sm font-medium transition sm:text-base">
+                                <!-- JS điền 01 - 31 -->
+                            </select>
+                        </div>
+                        <div>
+                            <label for="birthMonth" class="mb-2 block font-mono text-[11px] tracking-wider text-ice-300 uppercase">Tháng [MM]</label>
+                            <select id="birthMonth" required class="w-full rounded-2xl px-3 py-3 text-center font-mono text-sm font-medium transition sm:text-base">
+                                <!-- JS điền Tháng 1 - 12 -->
+                            </select>
+                        </div>
+                        <div>
+                            <label for="birthYear" class="mb-2 block font-mono text-[11px] tracking-wider text-ice-300 uppercase">Năm [YYYY]</label>
+                            <input type="number" id="birthYear" min="1920" max="2030" placeholder="2002" value="2002" required
+                                class="w-full rounded-2xl px-3 py-3 text-center font-mono text-sm font-medium transition sm:text-base">
+                        </div>
+                    </div>
+
+                    <!-- Giới tính (tính Cung Phi Bát Trạch) -->
+                    <div>
+                        <label class="mb-2 block font-mono text-[11px] tracking-wider text-ice-300 uppercase">
+                            Bản thể <span class="normal-case text-ice-200/50">(xác định Cung Phi & Hướng hợp)</span>
+                        </label>
+                        <div class="grid grid-cols-2 gap-3">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="gender" value="male" checked class="peer sr-only">
+                                <div class="flex items-center justify-center gap-2 rounded-2xl border border-ice-300/20 bg-[#050914]/70 px-4 py-3 font-mono text-xs text-ice-200/75 transition peer-checked:border-ice-300 peer-checked:bg-cobalt-500/25 peer-checked:text-white peer-checked:shadow-[0_0_18px_rgba(30,91,255,0.3)] sm:text-sm">
+                                    <span>♂</span> Nam mạng
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="gender" value="female" class="peer sr-only">
+                                <div class="flex items-center justify-center gap-2 rounded-2xl border border-ice-300/20 bg-[#050914]/70 px-4 py-3 font-mono text-xs text-ice-200/75 transition peer-checked:border-etherealPink/80 peer-checked:bg-etherealPink/15 peer-checked:text-white peer-checked:shadow-[0_0_18px_rgba(244,167,193,0.25)] sm:text-sm">
+                                    <span>♀</span> Nữ mạng
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Nút Submit -->
+                    <button type="submit" class="btn-cobalt flex w-full items-center justify-center gap-2.5 rounded-2xl px-6 py-4 font-mono text-xs font-semibold tracking-widest uppercase sm:text-sm">
+                        <span>✦</span> Giải Mã Bản Mệnh <span>✦</span>
+                    </button>
+                </form>
+
+                <!-- Dòng quote chân thẻ -->
+                <div class="mt-6 border-t border-ice-300/10 pt-4 text-center font-mono text-[11px] text-ice-300/50">
+                    "tell me I'm dreaming — stars align in the cobalt dark"
+                </div>
+            </div>
+        </section>
+
+        <!-- KHU VỰC KẾT QUẢ (BENTO GRID PHONG CÁCH PINTEREST MOODBOARD) -->
+        <section id="resultSection" class="hidden space-y-6">
+            
+            <!-- Thanh điều hướng hồ sơ -->
+            <div class="dream-reveal dream-card flex flex-col items-center justify-between gap-4 px-6 py-4 sm:flex-row">
+                <div class="flex items-center gap-3.5 text-center sm:text-left">
+                    <div class="flex h-10 w-10 items-center justify-center rounded-xl border border-ice-300/30 bg-cobalt-500/20 font-mono text-lg text-ice-200 shadow-[0_0_15px_rgba(30,91,255,0.3)]">
+                        ☾
+                    </div>
+                    <div>
+                        <p id="summaryBirthInfo" class="font-mono text-base font-semibold text-white sm:text-lg">--/--/----</p>
+                    </div>
+                </div>
+                <button id="resetBtn" class="inline-flex items-center gap-2 rounded-xl border border-ice-300/30 bg-[#070d1f] px-4 py-2.5 font-mono text-xs text-ice-200 transition hover:border-etherealPink/60 hover:text-white hover:shadow-[0_0_16px_rgba(244,167,193,0.25)]">
+                    <span>↺</span> Nhập ngày khác
+                </button>
+            </div>
+
+            <!-- Lưới 2 cột chính: Phương Tây & Phương Đông -->
+            <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+
+                <!-- CỘT 1: CHIÊM TINH PHƯƠNG TÂY (CUNG HOÀNG ĐẠO) -->
+                <article class="dream-reveal dream-card flex flex-col justify-between p-6 sm:p-8" style="animation-delay: 0.1s;">
+                    <div>
+                        <!-- Header thẻ -->
+                        <div class="halftone-dots mb-6 flex items-center justify-between rounded-2xl border border-ice-300/15 bg-[#060b18]/80 p-4 sm:p-5">
+                            <div>
+                                <span class="font-mono text-[10px] tracking-widest text-ice-300 uppercase">01 // WESTERN ASTROLOGY</span>
+                                <h2 id="zodiacName" class="font-serif mt-1 text-3xl font-bold text-white ethereal-glow-text sm:text-4xl">--</h2>
+                                <p id="zodiacDates" class="mt-1 font-mono text-xs text-etherealPink">--</p>
+                            </div>
+                            <div id="zodiacSymbol" class="animate-ethereal flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl border border-ice-300/35 bg-gradient-to-b from-cobalt-500/30 to-[#060a17] text-4xl text-white shadow-[0_0_25px_rgba(91,140,255,0.35)]">
+                                ✦
+                            </div>
+                        </div>
+
+                        <!-- 4 chỉ số nhanh -->
+                        <div class="mb-6 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+                            <div class="rounded-2xl border border-ice-300/15 bg-[#060a16]/80 p-3 text-center">
+                                <p class="font-mono text-[10px] text-ice-300/65 uppercase">Nguyên tố</p>
+                                <p id="zodiacElement" class="mt-1 font-mono text-xs font-semibold text-ice-200 sm:text-sm">--</p>
+                            </div>
+                            <div class="rounded-2xl border border-ice-300/15 bg-[#060a16]/80 p-3 text-center">
+                                <p class="font-mono text-[10px] text-ice-300/65 uppercase">Chủ tinh</p>
+                                <p id="zodiacPlanet" class="mt-1 font-mono text-xs font-semibold text-cobalt-400 sm:text-sm">--</p>
+                            </div>
+                            <div class="rounded-2xl border border-ice-300/15 bg-[#060a16]/80 p-3 text-center">
+                                <p class="font-mono text-[10px] text-ice-300/65 uppercase">Con số</p>
+                                <p id="zodiacNumber" class="mt-1 font-mono text-xs font-semibold text-etherealPink sm:text-sm">--</p>
+                            </div>
+                            <div class="rounded-2xl border border-ice-300/15 bg-[#060a16]/80 p-3 text-center">
+                                <p class="font-mono text-[10px] text-ice-300/65 uppercase">Sắc màu</p>
+                                <p id="zodiacColor" class="mt-1 font-mono text-xs font-semibold text-white sm:text-sm">--</p>
+                            </div>
+                        </div>
+
+                        <!-- Luận giải tính cách -->
+                        <div class="space-y-4 text-sm leading-relaxed text-ice-200/85">
+                            <div class="rounded-2xl border border-ice-300/15 bg-[#070d1d]/75 p-4">
+                                <h3 class="mb-1.5 font-mono text-xs font-semibold tracking-wider text-ice-300 uppercase">✦ Bản chất & Tâm hồn</h3>
+                                <p id="zodiacTraits">--</p>
+                            </div>
+
+                            <div class="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+                                <div class="rounded-2xl border border-cobalt-400/25 bg-cobalt-500/10 p-4">
+                                    <h3 class="mb-1.5 font-mono text-[11px] font-semibold tracking-wider text-ice-300 uppercase">+ Điểm sáng</h3>
+                                    <p id="zodiacStrengths" class="text-xs leading-relaxed text-ice-200/90 sm:text-sm">--</p>
+                                </div>
+                                <div class="rounded-2xl border border-etherealPink/25 bg-etherealPink/5 p-4">
+                                    <h3 class="mb-1.5 font-mono text-[11px] font-semibold tracking-wider text-etherealPink uppercase">- Góc khuất</h3>
+                                    <p id="zodiacWeaknesses" class="text-xs leading-relaxed text-ice-200/90 sm:text-sm">--</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cung hợp nhau -->
+                    <div class="mt-4 flex items-center justify-between rounded-2xl border border-ice-300/20 bg-[#050914]/90 px-4 py-3.5">
+                        <span class="font-mono text-[11px] text-ice-300/75 uppercase">Tần số hòa hợp:</span>
+                        <span id="zodiacCompatibility" class="font-mono text-xs font-semibold text-white sm:text-sm">--</span>
+                    </div>
+                </article>
+
+                <!-- CỘT 2: PHONG THUỶ & NGŨ HÀNH (PHƯƠNG ĐÔNG) -->
+                <article class="dream-reveal dream-card flex flex-col justify-between p-6 sm:p-8" style="animation-delay: 0.25s;">
+                    <div>
+                        <!-- Header thẻ -->
+                        <div class="halftone-dots mb-6 flex items-center justify-between rounded-2xl border border-ice-300/15 bg-[#060b18]/80 p-4 sm:p-5">
+                            <div>
+                                <span class="font-mono text-[10px] tracking-widest text-etherealPink uppercase">02 // EASTERN FENG SHUI</span>
+                                <h2 id="canChiName" class="font-serif mt-1 text-3xl font-bold text-white ethereal-glow-text sm:text-4xl">--</h2>
+                                <p id="napAmName" class="mt-1 font-mono text-xs text-ice-300">--</p>
+                            </div>
+                            <div id="animalEmoji" class="animate-ethereal flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl border border-etherealPink/35 bg-gradient-to-b from-etherealPink/15 via-cobalt-500/20 to-[#060a17] text-4xl shadow-[0_0_25px_rgba(244,167,193,0.25)]">
+                                🦢
+                            </div>
+                        </div>
+
+                        <!-- 3 chỉ số Ngũ Hành -->
+                        <div class="mb-6 grid grid-cols-3 gap-2.5">
+                            <div class="rounded-2xl border border-ice-300/15 bg-[#060a16]/80 p-3 text-center">
+                                <p class="font-mono text-[10px] text-ice-300/65 uppercase">Bản mệnh</p>
+                                <p id="nguHanhBadge" class="mt-1 font-mono text-xs font-semibold text-white sm:text-sm">--</p>
+                            </div>
+                            <div class="rounded-2xl border border-ice-300/15 bg-[#060a16]/80 p-3 text-center">
+                                <p class="font-mono text-[10px] text-ice-300/65 uppercase">Linh thú</p>
+                                <p id="animalName" class="mt-1 font-mono text-xs font-semibold text-etherealPink sm:text-sm">--</p>
+                            </div>
+                            <div class="rounded-2xl border border-ice-300/15 bg-[#060a16]/80 p-3 text-center">
+                                <p class="font-mono text-[10px] text-ice-300/65 uppercase">Cung Phi</p>
+                                <p id="cungPhiName" class="mt-1 font-mono text-xs font-semibold text-ice-300 sm:text-sm">--</p>
+                            </div>
+                        </div>
+
+                        <!-- Tổng quan Mệnh & Màu sắc -->
+                        <div class="space-y-4 text-sm leading-relaxed text-ice-200/85">
+                            <div class="rounded-2xl border border-ice-300/15 bg-[#070d1d]/75 p-4">
+                                <h3 class="mb-1.5 font-mono text-xs font-semibold tracking-wider text-ice-300 uppercase">☯ Khí chất Ngũ Hành</h3>
+                                <p id="elementDesc">--</p>
+                            </div>
+
+                            <!-- Bảng màu tương sinh / tương hợp / tương khắc -->
+                            <div class="space-y-2 rounded-2xl border border-ice-300/15 bg-[#050914]/85 p-4 font-mono text-xs">
+                                <div class="flex flex-col gap-0.5 sm:flex-row sm:items-center sm:gap-2">
+                                    <span class="w-28 shrink-0 text-ice-300">[Tương sinh]:</span>
+                                    <span id="colorSinh" class="text-white">--</span>
+                                </div>
+                                <div class="flex flex-col gap-0.5 sm:flex-row sm:items-center sm:gap-2">
+                                    <span class="w-28 shrink-0 text-cobalt-400">[Tương hợp]:</span>
+                                    <span id="colorHop" class="text-ice-200">--</span>
+                                </div>
+                                <div class="flex flex-col gap-0.5 sm:flex-row sm:items-center sm:gap-2">
+                                    <span class="w-28 shrink-0 text-etherealPink">[Tương khắc]:</span>
+                                    <span id="colorKhac" class="text-ice-200/70">--</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hướng tốt & Vật phẩm hộ mệnh -->
+                    <div class="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+                        <div class="rounded-2xl border border-ice-300/20 bg-[#060b18]/90 p-3.5">
+                            <h3 class="mb-1 font-mono text-[10px] font-semibold tracking-wider text-ice-300 uppercase">🧭 Phương vị cát tường</h3>
+                            <p id="goodDirections" class="font-sans text-xs leading-relaxed text-white">--</p>
+                        </div>
+                        <div class="rounded-2xl border border-etherealPink/25 bg-[#060b18]/90 p-3.5">
+                            <h3 class="mb-1 font-mono text-[10px] font-semibold tracking-wider text-etherealPink uppercase">💎 Đá & Talisman</h3>
+                            <p id="luckyItems" class="font-sans text-xs leading-relaxed text-ice-200">--</p>
+            <!-- THẺ TỔNG HỢP & HÌNH ẢNH NGHỆ THUẬT CÁ NHÂN HOÁ -->
+            <article class="dream-reveal dream-card crt-scanlines overflow-hidden p-6 sm:p-8" style="animation-delay: 0.4s;">
+                <div class="flex flex-col items-center gap-6">
+                    <!-- Khung tranh Generative Art cá nhân hoá theo ngày sinh -->
+                    <div class="relative w-full overflow-hidden rounded-2xl border border-ice-300/30 bg-[#05070d] shadow-[0_0_32px_rgba(30,91,255,0.2)]">
+                        <canvas id="personalArtCanvas" class="block h-56 w-full sm:h-72 lg:h-80"></canvas>
+                        
+                        <!-- Chú thích tinh tế & nút Shuffle biến thể -->
+                        <div class="flex flex-wrap items-center justify-between gap-3 border-t border-ice-300/20 bg-[#070c1b]/85 px-4 py-3 backdrop-blur-md">
+                            <div class="flex flex-wrap items-center gap-2 font-mono text-[11px] text-ice-200">
+                                <span class="text-etherealPink">✦</span>
+                                <span id="artCaption" class="font-medium text-white">--</span>
+                                <span class="text-ice-300/40">|</span>
+                                <span id="cosmicCode" class="text-ice-300">SEED-0000</span>
+                            </div>
+                            <button id="shuffleArtBtn" type="button" class="inline-flex items-center gap-1.5 rounded-xl border border-ice-300/30 bg-cobalt-500/20 px-3 py-1.5 font-mono text-[11px] text-ice-200 transition hover:border-etherealPink/60 hover:bg-cobalt-500/35 hover:text-white">
+                                <span>↻</span> Tạo biến thể mới
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Thông điệp cá nhân hóa kết hợp Đông & Tây -->
+                    <div class="w-full text-center sm:text-left">
+                        <div class="mb-2 flex items-center justify-center gap-2 font-mono text-[11px] tracking-widest text-ice-300 uppercase sm:justify-start">
+                            <span class="text-etherealPink">✦</span> Thông Điệp Giao Thoa Bản Mệnh
+                        </div>
+                        <h3 id="cosmicTitle" class="font-serif text-2xl font-semibold text-white sm:text-3xl">
+                            Sự cộng hưởng giữa Tinh Tú và Ngũ Hành
+                        </h3>
+                        <p id="cosmicSynthesis" class="mt-2.5 text-sm leading-relaxed text-ice-200/85">
+                            --
+                        </p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Ghi chú chân trang kết quả -->
+            <p class="pt-1 text-center font-mono text-[11px] text-ice-300/50">
+                * Can Chi & Nạp Âm tính theo năm dương lịch (nếu sinh trước Lập Xuân / Tết Nguyên Đán có thể thuộc năm trước). Thông tin mang tính chiêm nghiệm nghệ thuật.
+            </p>
+        </section>
+
+        <!-- Footer -->
+        <footer class="mt-14 text-center font-mono text-[11px] tracking-wider text-ice-300/40">
+        </footer>
+    </div>
+
+    <script>
+        /* =========================================================
+           1. CANVAS NỀN ĐỐM SÁNG BOKEH & SAO 4 CÁNH Y2K
+           ========================================================= */
+        const dreamCanvas = document.getElementById('dreamCanvas');
+        const dreamCtx = dreamCanvas ? dreamCanvas.getContext('2d') : null;
+        let ambientParticles = [];
+
+        function resizeDreamCanvas() {
+            if (!dreamCanvas) return;
+            const dpr = window.devicePixelRatio || 1;
+            const w = window.innerWidth;
+            const h = window.innerHeight;
+            dreamCanvas.width = w * dpr;
+            dreamCanvas.height = h * dpr;
+            if (dreamCtx) dreamCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        function initAmbientParticles() {
+            const count = Math.min(48, Math.floor(window.innerWidth / 28));
+            ambientParticles = Array.from({ length: count }, () => ({
+                x: Math.random() * window.innerWidth,
+                y: Math.random() * window.innerHeight,
+                r: 1 + Math.random() * 2.8,
+                vx: (Math.random() - 0.5) * 0.22,
+                vy: -0.08 - Math.random() * 0.22,
+                alpha: 0.15 + Math.random() * 0.55,
+                phase: Math.random() * Math.PI * 2,
+                isSpark: Math.random() > 0.78,
+                isPink: Math.random() > 0.85
+            }));
+        }
+
+        function animateDreamCanvas() {
+            if (!dreamCtx || !dreamCanvas) return;
+            const w = window.innerWidth;
+            const h = window.innerHeight;
+            dreamCtx.clearRect(0, 0, w, h);
+
+            for (const p of ambientParticles) {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.phase += 0.015;
+                if (p.y < -20) { p.y = h + 20; p.x = Math.random() * w; }
+                if (p.x < -20) p.x = w + 20;
+                if (p.x > w + 20) p.x = -20;
+
+                const a = p.alpha * (0.65 + 0.35 * Math.sin(p.phase));
+                const color = p.isPink ? '244, 167, 193' : '124, 196, 255';
+
+                dreamCtx.save();
+                dreamCtx.translate(p.x, p.y);
+                dreamCtx.globalAlpha = a;
+                dreamCtx.fillStyle = `rgba(${color}, 1)`;
+                dreamCtx.shadowBlur = 12;
+                dreamCtx.shadowColor = `rgba(${color}, 0.8)`;
+
+                if (p.isSpark) {
+                    const s = p.r * 2.4;
+                    dreamCtx.beginPath();
+                    for (let i = 0; i < 8; i++) {
+                        const rad = i % 2 === 0 ? s : s * 0.28;
+                        const ang = (i * Math.PI) / 4;
+                        if (i === 0) dreamCtx.moveTo(Math.cos(ang) * rad, Math.sin(ang) * rad);
+                        else dreamCtx.lineTo(Math.cos(ang) * rad, Math.sin(ang) * rad);
+                    }
+                    dreamCtx.closePath();
+                    dreamCtx.fill();
+                } else {
+                    dreamCtx.beginPath();
+                    dreamCtx.arc(0, 0, p.r, 0, Math.PI * 2);
+                    dreamCtx.fill();
+                }
+                dreamCtx.restore();
+            }
+            requestAnimationFrame(animateDreamCanvas);
+        }
+
+        resizeDreamCanvas();
+        initAmbientParticles();
+        animateDreamCanvas();
+        window.addEventListener('resize', () => {
+            resizeDreamCanvas();
+            initAmbientParticles();
+        });
+
+        /* =========================================================
+           2. DỮ LIỆU & THUẬT TOÁN CHIÊM TINH PHƯƠNG TÂY
+           ========================================================= */
+        const ZODIAC_SIGNS = [
+            { name: 'Ma Kết', symbol: '♑', dates: '22/12 – 19/01', element: 'Đất', planet: 'Thổ Tinh', number: '4, 8', color: 'Xanh than, Xám khói', start: [12, 22], end: [1, 19], traits: 'Kiên định, sâu sắc và mang nội lực bền bỉ như đá ngầm dưới đại dương đêm.', strengths: 'Kỷ luật cao, tầm nhìn thực tế, đáng tin cậy.', weaknesses: 'Đôi khi khép kín, tự tạo áp lực lớn.', compatibility: 'Kim Ngưu, Xử Nữ, Song Ngư' },
+            { name: 'Bảo Bình', symbol: '♒', dates: '20/01 – 18/02', element: 'Khí', planet: 'Thiên Vương Tinh', number: '4, 7', color: 'Xanh điện, Bạc', start: [1, 20], end: [2, 18], traits: 'Độc bản, giàu trực giác vị lai và luôn tìm kiếm những tần số vượt khỏi khuôn mẫu.', strengths: 'Sáng tạo đột phá, độc lập, nhân ái.', weaknesses: 'Khó nắm bắt, dễ xa cách cảm xúc.', compatibility: 'Song Tử, Thiên Bình, Nhân Mã' },
+            { name: 'Song Ngư', symbol: '♓', dates: '19/02 – 20/03', element: 'Nước', planet: 'Hải Vương Tinh', number: '3, 7', color: 'Xanh băng, Hồng mơ', start: [2, 19], end: [3, 20], traits: 'Mộng mị, nhạy cảm với từng rung động nhỏ nhất và có khả năng đồng cảm sâu xa.', strengths: 'Nghệ thuật, trực giác mạnh, bao dung.', weaknesses: 'Dễ lạc trong mộng tưởng, thiếu quyết đoán.', compatibility: 'Cự Giải, Bọ Cạp, Ma Kết' },
+            { name: 'Bạch Dương', symbol: '♈', dates: '21/03 – 19/04', element: 'Lửa', planet: 'Hỏa Tinh', number: '1, 9', color: 'Đỏ thẫm, Trắng bạc', start: [3, 21], end: [4, 19], traits: 'Tiên phong, rực rỡ và luôn dám đốt lên tia lửa đầu tiên giữa bóng tối.', strengths: 'Can đảm, quyết liệt, truyền cảm hứng.', weaknesses: 'Nóng vội, thiếu kiên nhẫn.', compatibility: 'Sư Tử, Nhân Mã, Bảo Bình' },
+            { name: 'Kim Ngưu', symbol: '♉', dates: '20/04 – 20/05', element: 'Đất', planet: 'Kim Tinh', number: '2, 6', color: 'Xanh rêu, Kem lạnh', start: [4, 20], end: [5, 20], traits: 'Trầm ổn, trân trọng vẻ đẹp hữu hình và mang lại cảm giác neo đậu vững chãi.', strengths: 'Bền bỉ, gu thẩm mỹ tinh tế, trung thành.', weaknesses: 'Bảo thủ, chậm thay đổi.', compatibility: 'Xử Nữ, Ma Kết, Cự Giải' },
+            { name: 'Song Tử', symbol: '♊', dates: '21/05 – 20/06', element: 'Khí', planet: 'Thủy Tinh', number: '5, 3', color: 'Xanh cobalt, Vàng nhạt', start: [5, 21], end: [6, 20], traits: 'Linh hoạt, sắc sảo và là cầu nối của muôn vàn câu chuyện giao thoa.', strengths: 'Giao tiếp cuốn hút, thích ứng nhanh, thông minh.', weaknesses: 'Dễ phân tán, cả thèm chóng chán.', compatibility: 'Thiên Bình, Bảo Bình, Bạch Dương' },
+            { name: 'Cự Giải', symbol: '♋', dates: '21/06 – 22/07', element: 'Nước', planet: 'Mặt Trăng', number: '2, 7', color: 'Trắng ngọc, Xanh đêm', start: [6, 21], end: [7, 22], traits: 'Giàu ký ức, bảo bọc và phản chiếu cảm xúc như mặt hồ dưới ánh trăng khuyết.', strengths: 'Chăm sóc tận tâm, trí nhớ tốt, trực giác sắc.', weaknesses: 'Dễ nhạy cảm quá mức, phòng thủ.', compatibility: 'Bọ Cạp, Song Ngư, Kim Ngưu' },
+            { name: 'Sư Tử', symbol: '♌', dates: '23/07 – 22/08', element: 'Lửa', planet: 'Mặt Trời', number: '1, 5', color: 'Ánh kim, Tím sẫm', start: [7, 23], end: [8, 22], traits: 'Tự tin, hào sảng và tỏa ra lực hút tự nhiên ở mọi không gian xuất hiện.', strengths: 'Lãnh đạo, hào phóng, nhiệt huyết.', weaknesses: 'Cái tôi lớn, cần được ghi nhận.', compatibility: 'Bạch Dương, Nhân Mã, Thiên Bình' },
+            { name: 'Xử Nữ', symbol: '♍', dates: '23/08 – 22/09', element: 'Đất', planet: 'Thủy Tinh', number: '5, 6', color: 'Xanh sương, Trắng ngà', start: [8, 23], end: [9, 22], traits: 'Tinh tường, tỉ mỉ và kiến tạo trật tự đẹp đẽ từ những chi tiết nhỏ nhất.', strengths: 'Phân tích sắc bén, trách nhiệm, thực tế.', weaknesses: 'Cầu toàn quá mức, hay lo âu.', compatibility: 'Kim Ngưu, Ma Kết, Bọ Cạp' },
+            { name: 'Thiên Bình', symbol: '♎', dates: '23/09 – 22/10', element: 'Khí', planet: 'Kim Tinh', number: '6, 9', color: 'Hồng phấn, Xanh lam', start: [9, 23], end: [10, 22], traits: 'Hài hòa, duyên dáng và luôn tìm kiếm sự cân bằng giữa lý trí và cảm xúc.', strengths: 'Ngoại giao khéo, thẩm mỹ cao, công bằng.', weaknesses: 'Do dự, ngại đối đầu.', compatibility: 'Song Tử, Bảo Bình, Sư Tử' },
+            { name: 'Bọ Cạp', symbol: '♏', dates: '23/10 – 21/11', element: 'Nước', planet: 'Diêm Vương Tinh', number: '8, 9', color: 'Đen tuyền, Đỏ rượu', start: [10, 23], end: [11, 21], traits: 'Bí ẩn, mãnh liệt và có khả năng tái sinh mạnh mẽ sau mọi biến động.', strengths: 'Tập trung tuyệt đối, trung thành, thấu thị.', weaknesses: 'Khó buông bỏ, đa nghi.', compatibility: 'Cự Giải, Song Ngư, Xử Nữ' },
+            { name: 'Nhân Mã', symbol: '♐', dates: '22/11 – 21/12', element: 'Lửa', planet: 'Mộc Tinh', number: '3, 9', color: 'Tím indigo, Xanh ngọc', start: [11, 22], end: [12, 21], traits: 'Tự do, lạc quan và luôn hướng về những chân trời chưa được vẽ trên bản đồ.', strengths: 'Cởi mở, triết lý, dũng cảm khám phá.', weaknesses: 'Thiếu kiên nhẫn với tiểu tiết, bốc đồng.', compatibility: 'Bạch Dương, Sư Tử, Bảo Bình' }
+        ];
+
+        function getZodiacSign(day, month) {
+            for (const z of ZODIAC_SIGNS) {
+                const [sm, sd] = z.start;
+                const [em, ed] = z.end;
+                if (sm <= em) {
+                    if ((month === sm && day >= sd) || (month === em && day <= ed)) return z;
+                } else {
+                    if ((month === sm && day >= sd) || (month === em && day <= ed)) return z;
+                }
+            }
+            return ZODIAC_SIGNS[0];
+        }
+
+        /* =========================================================
+           3. DỮ LIỆU & THUẬT TOÁN PHONG THUỶ PHƯƠNG ĐÔNG
+           ========================================================= */
+        const CAN = ['Canh', 'Tân', 'Nhâm', 'Quý', 'Giáp', 'Ất', 'Bính', 'Đinh', 'Mậu', 'Kỷ'];
+        const CHI = ['Thân', 'Dậu', 'Tuất', 'Hợi', 'Tý', 'Sửu', 'Dần', 'Mão', 'Thìn', 'Tỵ', 'Ngọ', 'Mùi'];
+        const EMOJI_CHI = {
+            'Tý': '🐀', 'Sửu': '🐂', 'Dần': '🐅', 'Mão': '🐇',
+            'Thìn': '🐉', 'Tỵ': '🐍', 'Ngọ': '🐴', 'Mùi': '🐐',
+            'Thân': '🐒', 'Dậu': '🐓', 'Tuất': '🐕', 'Hợi': '🐖'
+        };
+
+        const NAP_AM_60 = [
+            ['Giáp Tý', 'Hải Trung Kim', 'Kim'], ['Ất Sửu', 'Hải Trung Kim', 'Kim'],
+            ['Bính Dần', 'Lư Trung Hỏa', 'Hỏa'], ['Đinh Mão', 'Lư Trung Hỏa', 'Hỏa'],
+            ['Mậu Thìn', 'Đại Lâm Mộc', 'Mộc'], ['Kỷ Tỵ', 'Đại Lâm Mộc', 'Mộc'],
+            ['Canh Ngọ', 'Lộ Bàng Thổ', 'Thổ'], ['Tân Mùi', 'Lộ Bàng Thổ', 'Thổ'],
+            ['Nhâm Thân', 'Kiếm Phong Kim', 'Kim'], ['Quý Dậu', 'Kiếm Phong Kim', 'Kim'],
+            ['Giáp Tuất', 'Sơn Đầu Hỏa', 'Hỏa'], ['Ất Hợi', 'Sơn Đầu Hỏa', 'Hỏa'],
+            ['Bính Tý', 'Giang Hạ Thủy', 'Thủy'], ['Đinh Sửu', 'Giang Hạ Thủy', 'Thủy'],
+            ['Mậu Dần', 'Thành Đầu Thổ', 'Thổ'], ['Kỷ Mão', 'Thành Đầu Thổ', 'Thổ'],
+            ['Canh Thìn', 'Bạch Lạp Kim', 'Kim'], ['Tân Tỵ', 'Bạch Lạp Kim', 'Kim'],
+            ['Nhâm Ngọ', 'Dương Liễu Mộc', 'Mộc'], ['Quý Mùi', 'Dương Liễu Mộc', 'Mộc'],
+            ['Giáp Thân', 'Tuyền Trung Thủy', 'Thủy'], ['Ất Dậu', 'Tuyền Trung Thủy', 'Thủy'],
+            ['Bính Tuất', 'Ốc Thượng Thổ', 'Thổ'], ['Đinh Hợi', 'Ốc Thượng Thổ', 'Thổ'],
+            ['Mậu Tý', 'Tích Lịch Hỏa', 'Hỏa'], ['Kỷ Sửu', 'Tích Lịch Hỏa', 'Hỏa'],
+            ['Canh Dần', 'Tùng Bách Mộc', 'Mộc'], ['Tân Mão', 'Tùng Bách Mộc', 'Mộc'],
+            ['Nhâm Thìn', 'Trường Lưu Thủy', 'Thủy'], ['Quý Tỵ', 'Trường Lưu Thủy', 'Thủy'],
+            ['Giáp Ngọ', 'Sa Trung Kim', 'Kim'], ['Ất Mùi', 'Sa Trung Kim', 'Kim'],
+            ['Bính Thân', 'Sơn Hạ Hỏa', 'Hỏa'], ['Đinh Dậu', 'Sơn Hạ Hỏa', 'Hỏa'],
+            ['Mậu Tuất', 'Bình Địa Mộc', 'Mộc'], ['Kỷ Hợi', 'Bình Địa Mộc', 'Mộc'],
+            ['Canh Tý', 'Bích Thượng Thổ', 'Thổ'], ['Tân Sửu', 'Bích Thượng Thổ', 'Thổ'],
+            ['Nhâm Dần', 'Kim Bạch Kim', 'Kim'], ['Quý Mão', 'Kim Bạch Kim', 'Kim'],
+            ['Giáp Thìn', 'Phú Đăng Hỏa', 'Hỏa'], ['Ất Tỵ', 'Phú Đăng Hỏa', 'Hỏa'],
+            ['Bính Ngọ', 'Thiên Hà Thủy', 'Thủy'], ['Đinh Mùi', 'Thiên Hà Thủy', 'Thủy'],
+            ['Mậu Thân', 'Đại Trạch Thổ', 'Thổ'], ['Kỷ Dậu', 'Đại Trạch Thổ', 'Thổ'],
+            ['Canh Tuất', 'Thoa Xuyến Kim', 'Kim'], ['Tân Hợi', 'Thoa Xuyến Kim', 'Kim'],
+            ['Nhâm Tý', 'Tang Đố Mộc', 'Mộc'], ['Quý Sửu', 'Tang Đố Mộc', 'Mộc'],
+            ['Giáp Dần', 'Đại Khê Thủy', 'Thủy'], ['Ất Mão', 'Đại Khê Thủy', 'Thủy'],
+            ['Bính Thìn', 'Sa Trung Thổ', 'Thổ'], ['Đinh Tỵ', 'Sa Trung Thổ', 'Thổ'],
+            ['Mậu Ngọ', 'Thiên Thượng Hỏa', 'Hỏa'], ['Kỷ Mùi', 'Thiên Thượng Hỏa', 'Hỏa'],
+            ['Canh Thân', 'Thạch Lựu Mộc', 'Mộc'], ['Tân Dậu', 'Thạch Lựu Mộc', 'Mộc'],
+            ['Nhâm Tuất', 'Đại Hải Thủy', 'Thủy'], ['Quý Hợi', 'Đại Hải Thủy', 'Thủy']
+        ];
+
+        const ELEMENT_INFO = {
+            'Kim': {
+                desc: 'Tượng trưng cho kim loại, cấu trúc sắc sảo và sự minh bạch. Người mệnh Kim thường có nguyên tắc, quyết đoán và nội lực rõ ràng.',
+                colorSinh: 'Trắng, Bạc, Ánh kim, Xám ghi (Thổ sinh Kim)',
+                colorHop: 'Vàng nhạt, Nâu đất',
+                colorKhac: 'Đỏ, Hồng, Cam (Hỏa khắc Kim)',
+                items: 'Thạch anh trắng, Đá mặt trăng, Bạc'
+            },
+            'Mộc': {
+                desc: 'Tượng trưng cho sự sinh trưởng, vươn lên và khả năng thích nghi. Người mệnh Mộc giàu sức sống, linh hoạt và có chiều sâu sáng tạo.',
+                colorSinh: 'Đen, Xanh dương đậm, Xanh cobalt (Thủy sinh Mộc)',
+                colorHop: 'Xanh ngọc, Xanh lá',
+                colorKhac: 'Trắng, Bạc, Ánh kim (Kim khắc Mộc)',
+                items: 'Ngọc bích, Aquamarine, Gỗ trầm'
+            },
+            'Thủy': {
+                desc: 'Tượng trưng cho dòng chảy, trí tuệ và chiều sâu vô tận. Người mệnh Thủy uyển chuyển, thấu cảm và dễ hòa nhập vào mọi hoàn cảnh.',
+                colorSinh: 'Trắng, Bạc, Ánh kim (Kim sinh Thủy)',
+                colorHop: 'Xanh dương, Xanh navy, Đen',
+                colorKhac: 'Vàng sẫm, Nâu đất (Thổ khắc Thủy)',
+                items: 'Obsidian, Labradorite, Ngọc trai đen'
+            },
+            'Hỏa': {
+                desc: 'Tượng trưng cho ánh sáng, nhiệt huyết và sự chuyển hóa. Người mệnh Hỏa nổi bật, giàu năng lượng dẫn dắt và biểu đạt mạnh mẽ.',
+                colorSinh: 'Xanh ngọc, Xanh lá (Mộc sinh Hỏa)',
+                colorHop: 'Đỏ, Hồng, Tím, Cam',
+                colorKhac: 'Đen, Xanh dương đậm (Thủy khắc Hỏa)',
+                items: 'Thạch anh hồng, Garnet, Ruby'
+            },
+            'Thổ': {
+                desc: 'Tượng trưng cho nền tảng, sự nuôi dưỡng và ổn định. Người mệnh Thổ điềm đạm, thực tế và là điểm tựa đáng tin cậy cho xung quanh.',
+                colorSinh: 'Đỏ, Hồng, Tím (Hỏa sinh Thổ)',
+                colorHop: 'Vàng, Nâu đất',
+                colorKhac: 'Xanh lá, Xanh ngọc (Mộc khắc Thổ)',
+                items: 'Citrine, Mắt hổ, Jasper'
+            }
+        };
+
+        function sumDigitsToSingle(num) {
+            let n = num;
+            while (n > 9) {
+                n = String(n).split('').reduce((acc, d) => acc + parseInt(d, 10), 0);
+            }
+            return n;
+        }
+
+        function getCungPhi(year, gender) {
+            const lastTwo = year % 100;
+            const s = sumDigitsToSingle(lastTwo);
+            let kua;
+            if (year < 2000) {
+                kua = gender === 'male' ? (10 - s) : (5 + s);
+            } else {
+                kua = gender === 'male' ? (9 - s) : (6 + s);
+            }
+            kua = sumDigitsToSingle(kua);
+            if (kua === 5) kua = gender === 'male' ? 2 : 8;
+
+            const map = {
+                1: { name: 'Khảm', group: 'Đông tứ mệnh', dir: 'Đông Nam, Đông, Nam, Bắc' },
+                2: { name: 'Khôn', group: 'Tây tứ mệnh', dir: 'Đông Bắc, Tây, Tây Bắc, Tây Nam' },
+                3: { name: 'Chấn', group: 'Đông tứ mệnh', dir: 'Nam, Bắc, Đông Nam, Đông' },
+                4: { name: 'Tốn', group: 'Đông tứ mệnh', dir: 'Bắc, Nam, Đông, Đông Nam' },
+                6: { name: 'Càn', group: 'Tây tứ mệnh', dir: 'Tây, Đông Bắc, Tây Nam, Tây Bắc' },
+                7: { name: 'Đoài', group: 'Tây tứ mệnh', dir: 'Tây Bắc, Tây Nam, Đông Bắc, Tây' },
+                8: { name: 'Cấn', group: 'Tây tứ mệnh', dir: 'Tây Nam, Tây Bắc, Tây, Đông Bắc' },
+                9: { name: 'Ly', group: 'Đông tứ mệnh', dir: 'Đông, Đông Nam, Bắc, Nam' }
+            };
+            return map[kua] || map[1];
+        }
+
+        function getEasternInfo(year, gender) {
+            const can = CAN[year % 10];
+            const chi = CHI[year % 12];
+            const canChi = `${can} ${chi}`;
+            const idx = ((year - 4) % 60 + 60) % 60;
+            const [, napAm, mainElement] = NAP_AM_60[idx];
+            return {
+                can,
+                chi,
+                canChi,
+                napAm,
+                mainElement,
+                emoji: EMOJI_CHI[chi] || '✦',
+                cungPhi: getCungPhi(year, gender),
+                elementInfo: ELEMENT_INFO[mainElement] || ELEMENT_INFO['Thủy']
+            };
+        }
+
+        function buildCosmicSynthesis(zodiac, east) {
+            return `Khi năng lượng ${zodiac.element.toLowerCase()} của ${zodiac.name} (chủ tinh ${zodiac.planet}) hòa quyện cùng nạp âm ${east.napAm} (hành ${east.mainElement}) của tuổi ${east.canChi}, bạn mang nhịp điệu vừa trực giác vừa có chiều sâu cấu trúc. Hãy ưu tiên các gam màu thuộc hành ${east.mainElement} và giữ không gian sống thông thoáng theo hướng ${east.cungPhi.dir.split(',')[0].trim()} để cộng hưởng vận khí.`;
+        }
+
+        /* =========================================================
+           4. GENERATIVE ART CÁ NHÂN HOÁ THEO NGÀY SINH (CANVAS)
+           ========================================================= */
+        let currentArtState = null;
+        let artVariantCounter = 0;
+
+        // Bộ sinh số ngẫu nhiên theo seed (Mulberry32)
+        function createSeededRandom(seed) {
+            let a = seed >>> 0;
+            return function() {
+                let t = (a += 0x6d2b79f5);
+                t = Math.imul(t ^ (t >>> 15), t | 1);
+                t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+                return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+            };
+        }
+
+        function getElementPalette(mainElement) {
+            const palettes = {
+                'Kim': ['#070b18', '#1f3b73', '#cbe6ff', '#9ec5fe', '#f0f7ff'],
+                'Mộc': ['#041016', '#0d4f5c', '#5ce1e6', '#2b6cb0', '#a7f3d0'],
+                'Thủy': ['#040614', '#1e5bff', '#7cc4ff', '#6366f1', '#c7d2fe'],
+                'Hỏa': ['#0b0614', '#3b1d5e', '#f4a7c1', '#1e5bff', '#fbcfe8'],
+                'Thổ': ['#090913', '#233863', '#f6c88a', '#7cc4ff', '#fde68a']
+            };
+            return palettes[mainElement] || palettes['Thủy'];
+        }
+
+        function drawY2KStar(targetCtx, x, y, r, color, alpha) {
+            targetCtx.save();
+            targetCtx.translate(x, y);
+            targetCtx.globalAlpha = alpha;
+            targetCtx.fillStyle = color;
+            targetCtx.shadowBlur = 14;
+            targetCtx.shadowColor = color;
+            targetCtx.beginPath();
+            for (let i = 0; i < 8; i++) {
+                const rad = i % 2 === 0 ? r * 2.2 : r * 0.35;
+                const ang = (i * Math.PI) / 4;
+                if (i === 0) targetCtx.moveTo(Math.cos(ang) * rad, Math.sin(ang) * rad);
+                else targetCtx.lineTo(Math.cos(ang) * rad, Math.sin(ang) * rad);
+            }
+            targetCtx.closePath();
+            targetCtx.fill();
+            targetCtx.restore();
+        }
+
+        function drawDreamButterfly(targetCtx, x, y, size, angle, color, alpha) {
+            targetCtx.save();
+            targetCtx.translate(x, y);
+            targetCtx.rotate(angle);
+            targetCtx.globalAlpha = alpha;
+            targetCtx.fillStyle = color;
+            targetCtx.shadowBlur = 18;
+            targetCtx.shadowColor = color;
+
+            // Cánh trái & phải mờ ảo đối xứng
+            for (const dir of [-1, 1]) {
+                targetCtx.beginPath();
+                targetCtx.ellipse(dir * size * 0.65, -size * 0.25, size * 0.85, size * 0.48, dir * -0.45, 0, Math.PI * 2);
+                targetCtx.fill();
+                targetCtx.beginPath();
+                targetCtx.ellipse(dir * size * 0.45, size * 0.38, size * 0.55, size * 0.35, dir * 0.55, 0, Math.PI * 2);
+                targetCtx.fill();
+            }
+            targetCtx.restore();
+        }
+
+        function renderPersonalizedArt(day, month, year, zodiac, east, variant = 0) {
+            const artCanvas = document.getElementById('personalArtCanvas');
+            if (!artCanvas) return;
+
+            const rect = artCanvas.getBoundingClientRect();
+            const dpr = window.devicePixelRatio || 1;
+            const width = Math.max(320, Math.floor(rect.width));
+            const height = Math.max(220, Math.floor(rect.height));
+            artCanvas.width = width * dpr;
+            artCanvas.height = height * dpr;
+
+            const aCtx = artCanvas.getContext('2d');
+            aCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            const baseSeed = year * 10000 + month * 100 + day + variant * 7919;
+            const rand = createSeededRandom(baseSeed);
+            const palette = getElementPalette(east.mainElement);
+
+            // 1. Nền vũ trụ tối sâu
+            const bgGrad = aCtx.createLinearGradient(0, 0, width, height);
+            bgGrad.addColorStop(0, palette[0]);
+            bgGrad.addColorStop(0.5, '#060a18');
+            bgGrad.addColorStop(1, '#04060d');
+            aCtx.fillStyle = bgGrad;
+            aCtx.fillRect(0, 0, width, height);
+
+            // 2. Dải nebula mờ ảo theo Mệnh
+            for (let i = 0; i < 5; i++) {
+                const nx = rand() * width;
+                const ny = rand() * height;
+                const nr = Math.min(width, height) * (0.45 + rand() * 0.45);
+                const neb = aCtx.createRadialGradient(nx, ny, 0, nx, ny, nr);
+                neb.addColorStop(0, palette[1 + (i % 4)] + '44');
+                neb.addColorStop(0.5, palette[2] + '18');
+                neb.addColorStop(1, 'rgba(5,7,13,0)');
+                aCtx.fillStyle = neb;
+                aCtx.beginPath();
+                aCtx.arc(nx, ny, nr, 0, Math.PI * 2);
+                aCtx.fill();
+            }
+
+            const cx = width * (0.42 + (rand() - 0.5) * 0.16);
+            const cy = height * 0.5;
+            const coreR = Math.min(width, height) * 0.28;
+
+            // 3. Các vòng tròn thiên văn & quỹ đạo sao mảnh
+            aCtx.save();
+            aCtx.translate(cx, cy);
+            for (let i = 0; i < 4; i++) {
+                aCtx.strokeStyle = i % 2 === 0 ? palette[2] + '55' : palette[4] + '33';
+                aCtx.lineWidth = i === 0 ? 1.2 : 0.7;
+                aCtx.setLineDash(i % 2 === 0 ? [] : [4, 6]);
+                aCtx.beginPath();
+                aCtx.ellipse(0, 0, coreR * (0.95 + i * 0.36), coreR * (0.55 + i * 0.28), (rand() - 0.5) * 0.9, 0, Math.PI * 2);
+                aCtx.stroke();
+            }
+            aCtx.setLineDash([]);
+            aCtx.restore();
+
+            // 4. Vầng trăng khuyết / Hào quang trung tâm
+            aCtx.save();
+            const moonGrad = aCtx.createRadialGradient(cx, cy, coreR * 0.1, cx, cy, coreR * 1.15);
+            moonGrad.addColorStop(0, palette[4] + 'dd');
+            moonGrad.addColorStop(0.35, palette[2] + '55');
+            moonGrad.addColorStop(1, 'rgba(5,7,13,0)');
+            aCtx.fillStyle = moonGrad;
+            aCtx.beginPath();
+            aCtx.arc(cx, cy, coreR * 1.15, 0, Math.PI * 2);
+            aCtx.fill();
+
+            // Biểu tượng cung hoàng đạo phát sáng ở tâm
+            aCtx.font = `600 ${Math.floor(coreR * 0.72)}px "Cormorant Garamond", serif`;
+            aCtx.textAlign = 'center';
+            aCtx.textBaseline = 'middle';
+            aCtx.fillStyle = '#f8fbff';
+            aCtx.shadowBlur = 22;
+            aCtx.shadowColor = palette[2];
+            aCtx.fillText(zodiac.symbol, cx, cy + 2);
+            aCtx.restore();
+
+            // 5. Họa tiết bướm phát sáng mờ ảo kiểu moodboard
+            const butterflyCount = 2 + Math.floor(rand() * 2);
+            for (let i = 0; i < butterflyCount; i++) {
+                const bx = width * (0.14 + rand() * 0.72);
+                const by = height * (0.2 + rand() * 0.6);
+                const bSize = 10 + rand() * 14;
+                const bColor = i === 0 ? '#f4a7c1' : palette[2];
+                drawDreamButterfly(aCtx, bx, by, bSize, (rand() - 0.5) * 1.1, bColor, 0.35 + rand() * 0.35);
+            }
+
+            // 6. Bụi sao & ngôi sao 4 cánh Y2K
+            for (let i = 0; i < 65; i++) {
+                const sx = rand() * width;
+                const sy = rand() * height;
+                if (rand() > 0.84) {
+                    drawY2KStar(aCtx, sx, sy, 2 + rand() * 3.5, rand() > 0.7 ? '#f4a7c1' : palette[4], 0.45 + rand() * 0.55);
+                } else {
+                    aCtx.fillStyle = rand() > 0.5 ? palette[2] : '#ffffff';
+                    aCtx.globalAlpha = 0.25 + rand() * 0.7;
+                    aCtx.beginPath();
+                    aCtx.arc(sx, sy, 0.6 + rand() * 1.5, 0, Math.PI * 2);
+                    aCtx.fill();
+                }
+            }
+            aCtx.globalAlpha = 1;
+
+            // 7. Sóng nước/khí mờ phía dưới
+            aCtx.save();
+            aCtx.strokeStyle = palette[2] + '38';
+            aCtx.lineWidth = 1.1;
+            for (let w = 0; w < 3; w++) {
+                aCtx.beginPath();
+                const baseY = height * (0.78 + w * 0.06);
+                for (let x = 0; x <= width; x += 8) {
+                    const y = baseY + Math.sin(x * 0.015 + w * 1.8 + rand() * 0.2) * (6 + w * 2);
+                    if (x === 0) aCtx.moveTo(x, y);
+                    else aCtx.lineTo(x, y);
+                }
+                aCtx.stroke();
+            }
+            aCtx.restore();
+
+            // 8. Lớp nhiễu hạt film grain & vignette tối viền
+            for (let g = 0; g < 900; g++) {
+                aCtx.fillStyle = rand() > 0.5 ? 'rgba(255,255,255,0.035)' : 'rgba(124,196,255,0.035)';
+                aCtx.fillRect(rand() * width, rand() * height, 1.5, 1.5);
+            }
+            const vig = aCtx.createRadialGradient(width / 2, height / 2, Math.min(width, height) * 0.25, width / 2, height / 2, Math.max(width, height) * 0.72);
+            vig.addColorStop(0, 'rgba(0,0,0,0)');
+            vig.addColorStop(1, 'rgba(3,5,12,0.72)');
+            aCtx.fillStyle = vig;
+            aCtx.fillRect(0, 0, width, height);
+
+            // Cập nhật chú thích & mã seed
+            const captionEl = document.getElementById('artCaption');
+            const codeEl = document.getElementById('cosmicCode');
+            if (captionEl) captionEl.textContent = `${zodiac.name.split(' ')[0]} • Mệnh ${east.mainElement}`;
+            if (codeEl) codeEl.textContent = `SEED-${Math.abs(baseSeed).toString(16).toUpperCase().slice(0, 6)}`;
+        }
+
+        /* =========================================================
+           5. XỬ LÝ FORM & CẬP NHẬT GIAO DIỆN
+           ========================================================= */
+        const daySelect = document.getElementById('birthDay');
+        const monthSelect = document.getElementById('birthMonth');
+        const yearInput = document.getElementById('birthYear');
+        const form = document.getElementById('destinyForm');
+        const inputSection = document.getElementById('inputSection');
+        const resultSection = document.getElementById('resultSection');
+        const resetBtn = document.getElementById('resetBtn');
+        const toast = document.getElementById('toast');
+        const toastMessage = document.getElementById('toastMessage');
+
+        for (let d = 1; d <= 31; d++) {
+            const opt = document.createElement('option');
+            opt.value = d;
+            opt.textContent = d < 10 ? `0${d}` : d;
+            if (d === 18) opt.selected = true;
+            daySelect.appendChild(opt);
+        }
+        for (let m = 1; m <= 12; m++) {
+            const opt = document.createElement('option');
+            opt.value = m;
+            opt.textContent = `Tháng ${m < 10 ? '0' + m : m}`;
+            if (m === 11) opt.selected = true;
+            monthSelect.appendChild(opt);
+        }
+
+        function showToast(msg) {
+            toastMessage.textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 3600);
+        }
+
+        function isValidDate(d, m, y) {
+            const date = new Date(y, m - 1, d);
+            return date.getFullYear() === y && date.getMonth() === m - 1 && date.getDate() === d;
+        }
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const day = parseInt(daySelect.value, 10);
+            const month = parseInt(monthSelect.value, 10);
+            const year = parseInt(yearInput.value, 10);
+            const gender = document.querySelector('input[name="gender"]:checked').value;
+
+            if (isNaN(year) || year < 1920 || year > 2030) {
+                showToast('Vui lòng nhập năm sinh hợp lệ (từ 1920 đến 2030).');
+                return;
+            }
+            if (!isValidDate(day, month, year)) {
+                showToast(`Ngày ${day}/${month}/${year} không tồn tại trên lịch. Vui lòng chọn lại.`);
+                return;
+            }
+
+            const pad = (n) => (n < 10 ? `0${n}` : n);
+            const genderText = gender === 'male' ? 'Nam mạng' : 'Nữ mạng';
+            document.getElementById('summaryBirthInfo').textContent = `${pad(day)}.${pad(month)}.${year} // ${genderText}`;
+
+            // Chiêm tinh Phương Tây
+            const zodiac = getZodiacSign(day, month);
+            document.getElementById('zodiacName').textContent = zodiac.name;
+            document.getElementById('zodiacSymbol').textContent = zodiac.symbol;
+            document.getElementById('zodiacDates').textContent = zodiac.dates;
+            document.getElementById('zodiacElement').textContent = zodiac.element;
+            document.getElementById('zodiacPlanet').textContent = zodiac.planet;
+            document.getElementById('zodiacNumber').textContent = zodiac.number;
+            document.getElementById('zodiacColor').textContent = zodiac.color;
+            document.getElementById('zodiacTraits').textContent = zodiac.traits;
+            document.getElementById('zodiacStrengths').textContent = zodiac.strengths;
+            document.getElementById('zodiacWeaknesses').textContent = zodiac.weaknesses;
+            document.getElementById('zodiacCompatibility').textContent = zodiac.compatibility;
+
+            // Phong Thuỷ Phương Đông
+            const east = getEasternInfo(year, gender);
+            document.getElementById('canChiName').textContent = `Tuổi ${east.canChi}`;
+            document.getElementById('napAmName').textContent = `Nạp âm: ${east.napAm}`;
+            document.getElementById('animalEmoji').textContent = east.emoji;
+            document.getElementById('nguHanhBadge').textContent = `Mệnh ${east.mainElement}`;
+            document.getElementById('animalName').textContent = east.chi;
+            document.getElementById('cungPhiName').textContent = east.cungPhi.name;
+            document.getElementById('elementDesc').textContent = east.elementInfo.desc;
+            document.getElementById('colorSinh').textContent = east.elementInfo.colorSinh;
+            document.getElementById('colorHop').textContent = east.elementInfo.colorHop;
+            document.getElementById('colorKhac').textContent = east.elementInfo.colorKhac;
+            document.getElementById('goodDirections').textContent = `${east.cungPhi.dir} (${east.cungPhi.group})`;
+            document.getElementById('luckyItems').textContent = east.elementInfo.items;
+
+            // Thông điệp giao thoa & Mã định danh
+            document.getElementById('cosmicTitle').textContent = `${zodiac.name.split(' ')[0]} × ${east.napAm}`;
+            document.getElementById('cosmicSynthesis').textContent = buildCosmicSynthesis(zodiac, east);
+
+            // Lưu trạng thái để vẽ & tạo biến thể mới cho tranh generative art
+            artVariantCounter = 0;
+            currentArtState = { day, month, year, zodiac, east };
+
+            // Chuyển sang màn hình kết quả
+            inputSection.classList.add('hidden');
+            resultSection.classList.remove('hidden');
+            requestAnimationFrame(() => renderPersonalizedArt(day, month, year, zodiac, east, artVariantCounter));
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        const shuffleArtBtn = document.getElementById('shuffleArtBtn');
+        if (shuffleArtBtn) {
+            shuffleArtBtn.addEventListener('click', () => {
+                if (!currentArtState) return;
+                artVariantCounter += 1;
+                renderPersonalizedArt(
+                    currentArtState.day,
+                    currentArtState.month,
+                    currentArtState.year,
+                    currentArtState.zodiac,
+                    currentArtState.east,
+                    artVariantCounter
+                );
+            });
+        }
+
+        window.addEventListener('resize', () => {
+            if (currentArtState && !resultSection.classList.contains('hidden')) {
+                renderPersonalizedArt(
+                    currentArtState.day,
+                    currentArtState.month,
+                    currentArtState.year,
+                    currentArtState.zodiac,
+                    currentArtState.east,
+                    artVariantCounter
+                );
+            }
+        });
+
+        resetBtn.addEventListener('click', () => {
+            resultSection.classList.add('hidden');
+            inputSection.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
